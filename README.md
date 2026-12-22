@@ -28,10 +28,9 @@ Monitor-number arguments and `MonitorRectangleResult.Index` are **one-based**.
 The result is a readonly record struct with `int Index` and
 `MonitorRectangle Rectangle`. The returned .NET list uses zero-based indexing.
 Missing info, rectangles, and names return null. An empty device name remains
-an empty string. Version 2.0.0 replaces AHK output variables/ErrorLevel with
-nullable structured results.
+an empty string.
 
-## Preserved source behavior
+## Behavior
 
 - Any nonzero `Flags` qualifies as primary; the first qualifying entry wins.
 - Null indices for info/rectangle/name resolve against the existing cache
@@ -71,7 +70,7 @@ dotnet "$artifacts/bin/MonitorExGetUtils.Tests/release/MonitorExGetUtils.Tests.d
 pwsh -File tests/Test-VersionReference.ps1
 ```
 
-Tests cover nullable returns, index validation, primary ordering, source fallback
+Tests cover nullable returns, index validation, primary ordering, fallback
 differences, pre-refresh index resolution, and read-only native queries through
 the public API. Version-reference tests use isolated fixtures under `.artifacts`.
 No system settings or mouse input are changed.
@@ -83,5 +82,4 @@ To run the x86 checks, use a fresh artifacts directory, add
 `-p:PlatformTarget=x64` and the x64 runtime. NativeAOT x64 can be checked with
 `dotnet publish tests/MonitorExGetUtils.Tests/MonitorExGetUtils.Tests.csproj -c Release -r win-x64 -p:PublishAot=true --artifacts-path $artifacts`,
 then run the executable under `$artifacts/publish/MonitorExGetUtils.Tests/release_win-x64`.
-Source: the original AHK1.1 branch of this repository. Copyright SevenKeyboard
-Ltd. (2025–2026). MIT License.
+Copyright SevenKeyboard Ltd. (2025–2026). MIT License.
